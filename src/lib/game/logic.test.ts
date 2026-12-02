@@ -1007,7 +1007,7 @@ describe('technologies', () => {
 		];
 		for (const p of [a, c]) p.unlockedTechnologies = ['Cryptography', 'Tradecraft'];
 		expect(game.resourceCap(state, b.id, 'gold')).toBe(13); // 15 - 1 - 1
-		for (const p of [a, c]) p.unlockedTechnologies.push('Counter intelligence', 'Covert operations');
+		for (const p of [a, c]) p.unlockedTechnologies!.push('Counter intelligence', 'Covert operations');
 		expect(game.resourceCap(state, b.id, 'gold')).toBe(0);
 		expect(game.overviewText(state, b.id, 'gold', 'cap')).toBe('Cap 0\n- Bank 15\n- 2 spies -15');
 		expect([game.resourceCap(state, a.id, 'gold'), game.resourceCap(state, c.id, 'gold')]).toEqual([2, 2]);

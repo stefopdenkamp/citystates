@@ -93,7 +93,7 @@
 	<button class="primary large" onclick={() => createDialog.open()}>Create new game</button>
 </main>
 
-<small class="credits">created by Stef</small>
+<small class="credits">V2.0.2<br />created by Stef</small>
 
 <CreateGameDialog bind:this={createDialog} onCreate={(settings) => socket.send({ type: 'lobby:create', settings })} />
 
@@ -244,6 +244,7 @@
 		bottom: 0.3rem;
 
 		color: var(--color-grayscale-4);
+		text-align: right;
 		font: var(--font-tiny);
 	}
 </style>

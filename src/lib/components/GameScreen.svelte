@@ -317,7 +317,7 @@
 	<TalentDialog
 		name={pendingBuy.name}
 		isUnit={units.some((u) => u.name === pendingBuy!.name)}
-		isWorkEthic={!!me && paymentRules(game, me, true).workEthic && !units.some((u) => u.name === pendingBuy!.name)}
+		isWorkEthic={!!me && !!paymentRules(game, me, true).workEthic && !units.some((u) => u.name === pendingBuy!.name)}
 		{...pendingBuy.payment}
 		onConfirm={confirmBuy}
 		onCancel={() => (pendingBuy = null)}

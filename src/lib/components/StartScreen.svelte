@@ -44,6 +44,9 @@
 		send(player.bot ? { type: 'bot:update', playerId: player.id, characteristics: { [key]: value } } : { type: 'player:update', characteristics: { [key]: value } });
 	const canChange = (player: { id: string; bot?: string }, key: Characteristic) =>
 		player.bot ? canChangeBots && botEditableCharacteristics.includes(key) : player.id === playerId;
+
+	// While typing your name the input keeps what you typed: the server's echo of an earlier keystroke would undo the later ones.
+	let typedName = $state<string | null>(null);
 </script>
 
 <main>
@@ -93,12 +96,16 @@
 					</select>
 				{:else}
 					<input
-						value={player.name}
+						value={isMe && typedName !== null ? typedName : player.name}
 						disabled={!isMe}
 						required
 						maxlength="30"
 						aria-label="Name"
-						oninput={(event) => send({ type: 'player:update', name: event.currentTarget.value })}
+						oninput={(event) => {
+							typedName = event.currentTarget.value;
+							send({ type: 'player:update', name: typedName });
+						}}
+						onblur={() => (typedName = null)}
 					/>
 				{/if}
 
